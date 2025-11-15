@@ -24,10 +24,10 @@ public class mecanumDrivetrain extends LinearOpMode {
         DcMotor backLeftMotor = hardwareMap.dcMotor.get("backLeftMotor");
         DcMotor frontRightMotor = hardwareMap.dcMotor.get("frontRightMotor");
         DcMotor backRightMotor = hardwareMap.dcMotor.get("backRightMotor");
-        DcMotor IntakeMotor = hardwareMap.dcMotor.get("IntakeMotor");
+       // DcMotor IntakeMotor = hardwareMap.dcMotor.get("IntakeMotor");
         DcMotor OuttakeMotor = hardwareMap.dcMotor.get("OuttakeMotor");
-        DcMotor pivotleftIntakeWheel = hardwareMap.dcMotor.get("pivotleftIntakeWheel");
-        DcMotor pivotrightIntakeWheel= hardwareMap.dcMotor.get("pivotrightIntakeWheel");
+     //   DcMotor pivotleftIntakeWheel = hardwareMap.dcMotor.get("pivotleftIntakeWheel");
+       // DcMotor pivotrightIntakeWheel= hardwareMap.dcMotor.get("pivotrightIntakeWheel");
         Servo flap = hardwareMap.servo.get("flap");
         double x;
         double y;
@@ -40,10 +40,10 @@ public class mecanumDrivetrain extends LinearOpMode {
         // If your robot moves backwards when commanded to go forwards,
         // reverse the left side instead.
         // See the note about this earlier on this page.
-        frontRightMotor.setDirection(DcMotorSimple.Direction.REVERSE);
-        backRightMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        frontLeftMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+        backLeftMotor.setDirection(DcMotorSimple.Direction.REVERSE);
         //rightIntakeWheel.setDirection(CRServo.Direction.REVERSE); //might need to reverse left one??
-        pivotrightIntakeWheel.setDirection(DcMotorSimple.Direction.REVERSE); //might need to reverse left one??
+   //     pivotrightIntakeWheel.setDirection(DcMotorSimple.Direction.REVERSE); //might need to reverse left one??
         // Retrieve the IMU from the hardware map
         IMU imu = hardwareMap.get(IMU.class, "imu");
         // Adjust the orientation parameters to match your robot
@@ -57,11 +57,11 @@ public class mecanumDrivetrain extends LinearOpMode {
         while (opModeIsActive()) {
             x = gamepad1.right_stick_x;
             y = -gamepad1.right_stick_y;
-            r = gamepad1.left_stick_y;
-            frontLeftPower = x+y+r;
-            frontRightPower = -x+y-r;
-            backLeftPower = -x+y+r;
-            backRightPower = x+y-r;
+            r = gamepad1.left_stick_x;
+            frontLeftPower = x + y - r;
+            frontRightPower = -x + y + r;
+            backLeftPower = -x + y - r;
+            backRightPower = x + y + r;
 
             if (!gamepad1.square) {
                 frontLeftMotor.setPower(frontLeftPower);
@@ -69,27 +69,29 @@ public class mecanumDrivetrain extends LinearOpMode {
                 backLeftMotor.setPower(backLeftPower);
                 backRightMotor.setPower(backRightPower);
             }
-            if (gamepad1.right_trigger == 1) {
+        /*    if (gamepad1.right_trigger == 1) {
                 IntakeMotor.setPower(-0.75);
-            }
+            } */
             //outtake
             if (gamepad1.left_trigger == 1) {
                 OuttakeMotor.setPower(1);
             }
             //stop intake/outtake
-            if (gamepad1.right_bumper) {
-                IntakeMotor.setPower(0);
+        //    if (gamepad1.right_bumper) {
+         //       IntakeMotor.setPower(0);
             }
+        if(gamepad1.right_trigger == 1){
+
+        }
             if(gamepad1.left_bumper){
                 OuttakeMotor.setPower(0);
             }
-            if(gamepad1.a){
+            if(gamepad1.triangle){
                 flap.setPosition(0.3);
             }
-            else if(gamepad1.b){
+            else if(gamepad1.circle){
                 flap.setPosition(0.6);
             }
             //one close one far?
         }
     }
-}
